@@ -1,3 +1,7 @@
+Well, the formatting looks like trash, but I'm not putting in 300000 enter's to make it look nice.
+Open the file in editor, and it looks totally normal. 
+
+
 interfaces {
     ethernet eth0 {
         address 10.0.17.100/24
