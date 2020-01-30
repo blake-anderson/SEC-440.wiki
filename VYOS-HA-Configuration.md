@@ -44,6 +44,8 @@ set interfaces ethernet ethx vrrp vrrp-group xxx virtual-address x.x.x.x/xx
 
 set interfaces ethernet eth0 vrrp vrrp-group xxx sync-group (syncname)
 
+Note on sync group- Create a different one for each cluster of interfaces (i.e. all WAN interfaces together)
+
 
 To check the status of HA, use - run show vrrp
 
