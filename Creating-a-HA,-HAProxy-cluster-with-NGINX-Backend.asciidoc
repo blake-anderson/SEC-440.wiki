@@ -1,5 +1,12 @@
 ### Creating the HAProxy Server (Ubuntu 16)
 
+Note- The github markup for any sort of linux config in the wiki is terrible.
+
+Any of the code below that is a config file example is not formatted correctly
+
+The format should be standard YAML notation.
+
+
 ### Installing
 
 apt update
