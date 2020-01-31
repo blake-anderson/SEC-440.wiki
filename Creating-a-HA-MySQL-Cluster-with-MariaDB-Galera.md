@@ -49,4 +49,27 @@ echo "SHOW STATUS LIKE 'wsrep_cluster_size';" | mysql
 
 The output should print wsrep_cluster_size 3, meaning all three nodes are syncing and connected to the cluster!
 
+### Configuring Keepalived for true HA
 
+Like the HAProxy instances, these nodes must be anchored to a single IP that can be given to WordPress.
+
+Install keepalived
+
+apt get install keepalived
+
+This also runs off of a very specific config file, much like HAProxy
+
+nano /etc/keepalived/keepalived.conf
+
+The config file is in the code repository in this github page. Copy / paste it with the correct IP’s https://github.com/blake-anderson/SEC-440/blob/master/keepalived.config%20-%20Week%202
+
+Note on the configuration- The only line that needs to be changed is the priority line, which MUST have different values for each node (Higher = Master).
+
+systemctl restart keepalived
+
+To figure out master status,
+
+systemctl status keepalived will list out the most recent events.
+
+
+Keep note of the Virtual IP, this will need to be supplied to wordpress (or whatever webapp) later. 
