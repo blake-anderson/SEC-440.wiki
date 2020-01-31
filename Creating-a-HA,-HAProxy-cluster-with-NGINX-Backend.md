@@ -18,7 +18,7 @@ nano /etc/haproxy/haproxy.cfg
 
 The config file is as follows-
 
-lobal
+Global
         log /dev/log    local0
         log /dev/log    local1 notice
         chroot /var/lib/haproxy
@@ -73,12 +73,27 @@ backend webservers-blake
         server web02-blake 10.0.5.101:80 check
 
 
+Finish off with
+
+systemctl restart haproxy
+
+
+This is all that needs to be done for HAProxy, navigate to http://IPADDRESSHERE/stats:8404 to see a cool stats page. 
+
+
+### Setting Up Keepalived for HA, HAProxy
+
+Install keepalived
+
+apt get install keepalived
 
 
 
+This also runs off of a very specific config file, much like HAProxy
 
 
-/etc/keepalived/keepalived.conf
+
+nano /etc/keepalived/keepalived.conf
 
 ! Keepalived HAPROXY HA instance
 
@@ -93,4 +108,12 @@ backend webservers-blake
       }
   }
 
+
+Note on the configuration- The only line that needs to be changed is the priority line, which MUST have different values for each node (Higher = Master). 
+
+systemctl restart keepalived
+
+To figure out master status, 
+
+systemctl status keepalived will list out the most recent events.
 
