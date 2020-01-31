@@ -24,7 +24,7 @@ Lastly, finish off with
 systemctl restart haproxy
 
 
-This is all that needs to be done for HAProxy, navigate to http://IPADDRESSHERE/stats:8404 to see a cool stats page. 
+This is all that needs to be done for HAProxy, navigate to http ://IPADDRESSHERE/stats:8404 to see a cool stats page. 
 
 
 ### Setting Up Keepalived for HA, HAProxy
