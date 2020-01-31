@@ -33,6 +33,8 @@ FLUSH PRIVILEGES;
 
 EXIT;
 
+Note: This database should now show up across all three nodes if the command SHOW DATABASES; is used in MySQL.
+
 ### Install Wordpress
 
 cd /tmp && wget http://wordpress.org/latest.tar.gz
