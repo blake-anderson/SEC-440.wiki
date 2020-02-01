@@ -102,5 +102,7 @@ define( 'DB_PASSWORD', 'password' );
 
 define( 'DB_HOST', '10.0.5.55' );
 
+NOTE: Make sure the MySQL hostname points to the Virtual IP address of the cluster that was setup with keepalived!
+
 Once this is done, navigate to the webserver IP, and you should see the initial setup page for WordPress!
 
