@@ -79,7 +79,28 @@ As it turns out, SELinux does not like playing nice with the external databases.
 
 # Repeat Everything on Web Server 2, Minus the Remote Database Change
 
-### Navigate to Webpage to Finalize Installation
+### WordPress Configuration File
+
+mv /var/www/html/wordpress/wp-sample-config.php /var/www/html/wordpress/wp-sample-config.php
+
+In this file, change the following lines with the appropriate database info- 
+
+define( 'DB_NAME', 'wordpress' );
 
 
+/** MySQL database username */
+
+define( 'DB_USER', 'wordpressuser' );
+
+
+/** MySQL database password */
+
+define( 'DB_PASSWORD', 'password' );
+
+
+/** MySQL hostname */
+
+define( 'DB_HOST', '10.0.5.55' );
+
+Once this is done, navigate to the webserver IP, and you should see the initial setup page for WordPress!
 
