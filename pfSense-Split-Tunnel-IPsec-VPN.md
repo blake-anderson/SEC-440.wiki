@@ -16,9 +16,9 @@ On a GUI machine, go to the address in a web browser. Login using the same admin
 Make sure everything looks good and then test networking on the LAN to be sure.
 There are some helpful tools to troubleshoot in the Diagnostics tab. 
 
----Some Initial Setup Tips for pfSense---
+### ---Some Initial Setup Tips for pfSense---
 
-DNS Issues with Two pfSense Routers on the same WAN network
+**DNS Issues with Two pfSense Routers on the same WAN network**
 
 Change the zone for DNS forwarding or turn it off. If you do not and two pfSense machines are running at the same time with forwarding enabled on All interfaces, they will generate a never ending DNS loop. To prevent this, you must make sure the DNS forwarder is set to only LAN, not All interfaces.
 
@@ -33,7 +33,7 @@ Scroll down a bit more and make sure to click Save. Then click apply at the top 
 
 This should stop the never ending loop of DNS requests getting passed from pfSense to pfSense. Resolutions should now work as expected. 
 
-Extreme ICMP Spam from pfSense WAN to Gateway
+**Extreme ICMP Spam from pfSense WAN to Gateway**
 
 If you are trying to do any sort of packet inspection on the traffic between the two pfSense routers, there is a good chance you will see 99.999% ICMP traffic and very little else. This is due to the extremely ambitious gateway keepalive checks pfSense performs. 
 
