@@ -1,6 +1,16 @@
 ### ---pfSense Split-Tunnel IPsec VPN setup and configuration---
 
+This wiki will go over the steps of creating a site-to-site VPN between two pfSense boxes on separate networks. The purpose of this solution is to encrypt data between the two pfSense nodes. This could be used in an application such as a remote employee to an office, or even office to office.
+
+There are two major benefits of this solution - 
+
+The first is that the user does not need to do ANY configuration besides connecting to the pfSense machine. Tunneling and routing is handled by the pfSense box.
+
+The second major benefit is the advantage of split tunneling. Split tunneling essentially means that the data that is sent from the user to the server can be routed based on destination, sending appropriate traffic through the VPN and anything else out through a separate connection. This greatly reduces congestion in the network and will help with overall speed. 
+
+Below is a diagram that highlights the architecture that this build is using-
 ![](https://user-images.githubusercontent.com/49883136/76034762-d4586d80-5f0d-11ea-9f59-1254250b7619.PNG)
+
 
 ### ---Setting Up pfSense---
 
@@ -8,11 +18,11 @@ On initial startup, you may be asked to define LAN and WAN interfaces.
 This should be automatically done, but properly assign each if required. 
 Ignore VLAN stuff, that does not need to be touched for the sake of this lab.
 
-
 To set the IP’s of the WAN/LAN interfaces, login using creds admin:pfsense by default. 
 Enter option 2, “Set interface(s) IP address”. Go through the prompts you are given until the web address is given for the LAN interface (will be https://LAN.GW.ADDRESS).
 
 On a GUI machine, go to the address in a web browser. Login using the same admin:pfsense credentials. Run through the setup wizard. 
+
 Make sure everything looks good and then test networking on the LAN to be sure.
 There are some helpful tools to troubleshoot in the Diagnostics tab. 
 
@@ -40,7 +50,11 @@ If you are trying to do any sort of packet inspection on the traffic between the
 To get this to stop, do the following in the pfSense web interface-
 
 Navigate to-
+
 System → Routing (I have no idea why it’s in here)
+
 Click the little pencil next to your active gateway
+
 Check “Disable Gateway Monitoring” and “Disable Gateway Monitoring Action”
+
 Make sure to click save at the bottom!
