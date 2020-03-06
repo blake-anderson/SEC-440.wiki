@@ -95,3 +95,5 @@ Use the defaults for everything in this section. It's secure as-is. Use AES 256 
 
 Everything else in advanced options will be fine for a standard setup. Change as needed.
 
+### ---Creating the IPsec Phase 2 Instances---
+
