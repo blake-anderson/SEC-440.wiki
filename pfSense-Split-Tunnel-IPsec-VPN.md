@@ -35,7 +35,7 @@ Change the zone for DNS forwarding or turn it off. If you do not and two pfSense
 In the pfSense web interface-
 
 Navigate to-
-Services →  DNS Forwarder 
+Services -->  DNS Forwarder 
 
 Scroll down and change Interfaces from All to LAN
 
@@ -58,3 +58,40 @@ Click the little pencil next to your active gateway
 Check “Disable Gateway Monitoring” and “Disable Gateway Monitoring Action”
 
 Make sure to click save at the bottom!
+
+### ---Creating the IPsec Phase 1 Instances---
+
+In the web interface, navigate to VPN --> IPsec
+
+In the Tunnels pane, click the green "+ Add P1" button
+
+This will bring up the phase 1 configuration for the IPsec tunnel. For this architecture, the following settings worked well-
+
+**General Information
+
+Key Exchange version-IKEv2 (I used IKEv2 since it has better overall performance, IKEv1 will work, too)
+
+Internet Protocol- IPv4
+
+Interface- WAN
+
+Remote Gateway- Public IP address of the other node (may not necessarily be the pfSense address!)
+
+**Phase 1 Proposal (Authentication)
+
+Authentication Method- Mutual PSK (I used a PSK, alternately a cert can be used in place of this if you like)
+
+Negation mode- Main (good balance of speed and security)
+
+My identifier- My IP address (these may need to be changed if pfSense is behind a FW!)
+
+Peer identifier- Peer IP address (these may need to be changed if pfSense is behind a FW!)
+
+Pre-Shared Key- Enter PSK if you used one. Make sure it's secure.
+
+**Phase 1 Proposal
+
+Use the defaults for everything in this section. It's secure as-is. Use AES 256 bit if you want, but it might slow things down.
+
+Everything else in advanced options will be fine for a standard setup. Change as needed.
+
