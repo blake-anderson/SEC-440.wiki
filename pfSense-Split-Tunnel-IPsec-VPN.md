@@ -97,3 +97,42 @@ Everything else in advanced options will be fine for a standard setup. Change as
 
 ### ---Creating the IPsec Phase 2 Instances---
 
+Return to the IPsec --> Tunnels page and click the green "+ Add P2" button. 
+
+**General Information
+
+Mode- Tunnel IPv4
+
+Local Network- LAN Subnet
+
+NAT/BINAT translation- leave default unless needed (set this up if pfSense is behind a firewall)
+
+Remote Network- Network, enter in the IP address block of the remote network here. 
+
+**Phase 2 Proposal (SA/Key Exchange)
+
+Protocol- ESP (Use ESP for full packet encryption!)
+
+Encryption Algorithms- Check AES (128 bits), AES128-GCM (128 bits)
+
+Hash Algorithms- SHA256
+
+PFS keygroup - 14
+
+Lifetime- 3600
+
+If you want to troubleshoot or generally ensure the tunnel is up, you can set the Automatically ping host to ping the other pfSense box. I left this off, however. 
+
+### ---Starting the Tunnel---
+
+To start the tunnel and establish the tunnel, navigate to Status --> IPsec
+
+Simply click the green connect button to get the tunnel up.
+
+If the connection is successful, the status will indicate "ESTABLISHED" with the amount of time the tunnel has been up.
+
+If this is all done, the VPN should now route all appropriate traffic through the VPN.
+
+Any traffic that is not intended to be routed to the remote network will be sent out of pfSense normally.
+
+If it is necessary for other traffic to go though the pfSense, outbound NAT must be set to Hybrid. This will enable the addition of new rules to create the proper traffic flows.
